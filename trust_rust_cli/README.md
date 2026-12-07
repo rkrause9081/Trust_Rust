@@ -8,7 +8,7 @@ This archive contains **only a new CLI crate**, not a replacement for your proje
 
    cargo run -p trust_rust_cli -- --help
    cargo run -p trust_rust_cli -- wallet address
-   cargo run -p trust_rust_cli -- auction inspect 1
+   cargo run -p trust_rust_cli -- auction inspect 1   
 
 For a standalone executable, run `cargo build -p trust_rust_cli` and use `./target/debug/trust --help`.
 
