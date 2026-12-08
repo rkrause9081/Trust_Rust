@@ -1,9 +1,7 @@
 /*
  * lib.rs
- *
  * Purpose:
- *     Crate root for the trust_rust_web library.
- *
+ *     Crate root for the trust_rust_client library.
  * Responsibilities:
  *     - Declare public crate modules
  *     - Re-export commonly used APIs
@@ -29,13 +27,13 @@
 /* -------------------------------------------------------------------------- */
 /*                              Public Modules                                */
 /* -------------------------------------------------------------------------- */
-
 pub mod auction_loader;
 pub mod bidding;
 pub mod config;
 pub mod create_auction;
 pub mod escrow;
 pub mod registry;
+pub mod wallet;
 pub mod withdraw;
 
 /* -------------------------------------------------------------------------- */
@@ -58,6 +56,12 @@ pub use escrow::{
     can_claim_timeout, can_confirm_receipt, can_flag_refund, claim_after_timeout, confirm_receipt,
     end_auction, flag_refund, get_escrow_status, get_time_remaining_for_confirmation,
 };
+
+/**
+ * Wallet role types, configured address resolution,
+ * and native currency balance retrieval utilities.
+ */
+pub use wallet::{WalletRole, get_wallet_address, get_wallet_balance};
 
 /**
  * Withdrawal and pending return utilities.
