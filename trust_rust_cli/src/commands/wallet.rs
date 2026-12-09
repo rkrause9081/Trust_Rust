@@ -28,10 +28,14 @@
  *      trust_rust_client
  *
  * Current Implementation:
- *     Wallet address and balance commands are defined.
- *     Blockchain-backed execution remains pending.
+ *     Supports configured wallet address retrieval
+ *     through the trust_rust_client library.
+ *
+ *     Wallet balance command parsing is implemented,
+ *     but RPC-backed balance retrieval remains pending.
  */
 use eyre::Result;
+use trust_rust_client::get_wallet_address;
 
 use crate::cli::WalletCommand;
 /**
@@ -44,20 +48,23 @@ use crate::cli::WalletCommand;
  * # Returns
  *
  * An empty result upon successful command execution.
- *
  * # Errors
  *
- * Currently returns no operational errors.
- * Future client integration will propagate wallet-related
- * configuration and blockchain communication errors.
+ * Returns an error if required wallet configuration
+ * is missing or the configured Ethereum address
+ * is invalid.
  */
 pub async fn handle(command: WalletCommand) -> Result<()> {
     match command {
-        WalletCommand::Address => {
-            println!("Wallet address: not configured yet");
+        WalletCommand::Address { role } => {
+            let address = get_wallet_address(role.into())?;
+
+            println!("Wallet role: {:?}", role);
+            println!("Wallet address: {}", address);
         }
 
-        WalletCommand::Balance => {
+        WalletCommand::Balance { role } => {
+            println!("Selected wallet role: {:?}", role);
             println!("Wallet balance: blockchain integration pending");
         }
     }

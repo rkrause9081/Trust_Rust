@@ -32,14 +32,11 @@
  *                     ↓
  *              main.rs Dispatch
  */
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
+use trust_rust_client::WalletRole;
 
 #[derive(Debug, Parser)]
-#[command(
-name = "trust",
-version,
-about = "T.R.U.S.T. auction protocol CLI"
-)]
+#[command(name = "trust", version, about = "T.R.U.S.T. auction protocol CLI")]
 /* -------------------------------------------------------------------------- */
 /*                           Root CLI Structure                               */
 /* -------------------------------------------------------------------------- */
@@ -65,19 +62,49 @@ pub enum Commands {
         command: AuctionCommand,
     },
 }
+/* -------------------------------------------------------------------------- */
+/*                              Wallet Roles                                  */
+/* -------------------------------------------------------------------------- */
 
-#[derive(Debug, Subcommand)]
+/**
+ * Represents the wallet roles accepted through
+ * command-line arguments.
+ */
+#[derive(Debug, Clone, Copy, ValueEnum)]
+pub enum CliWalletRole {
+    Seller,
+    Bidder,
+}
+
+impl From<CliWalletRole> for WalletRole {
+    fn from(role: CliWalletRole) -> Self {
+        match role {
+            CliWalletRole::Seller => WalletRole::Seller,
+            CliWalletRole::Bidder => WalletRole::Bidder,
+        }
+    }
+}
+
 /* -------------------------------------------------------------------------- */
 /*                             Wallet Commands                                */
 /* -------------------------------------------------------------------------- */
+
+#[derive(Debug, Subcommand)]
 pub enum WalletCommand {
     /// Display the configured wallet address
-    Address,
+    Address {
+        /// Configured wallet role
+        #[arg(long, value_enum)]
+        role: CliWalletRole,
+    },
 
     /// Display the wallet's ETH balance
-    Balance,
+    Balance {
+        /// Configured wallet role
+        #[arg(long, value_enum)]
+        role: CliWalletRole,
+    },
 }
-
 #[derive(Debug, Subcommand)]
 /* -------------------------------------------------------------------------- */
 /*                            Auction Commands                                */
@@ -87,7 +114,5 @@ pub enum AuctionCommand {
     List,
 
     /// Inspect one auction by ID
-    Inspect {
-        id: u64,
-    },
+    Inspect { id: u64 },
 }
